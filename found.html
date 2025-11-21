@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report Found Items</title>
+    <style>
+        body {
+            background-color: #caaa4ace ;
+            background-size: cover;
+            background-position: center;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-container {
+            width: 400px;
+            background-color: rgba(65, 105, 225, 0.9); /* Royal blue with transparency */
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            backdrop-filter: blur(5px);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-family: 'Trebuchet MS', sans-serif;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"], textarea, input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 80px;
+        }
+
+        input[type="text"]:focus, textarea:focus, input[type="file"]:focus {
+            box-shadow: 0 0 8px #ffd700;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #ffd700;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Report Found Items</h2>
+
+        <form action="/found" method="post" enctype="multipart/form-data">
+            <label>Title:</label>
+            <input type="text" name="title" required>
+
+            <label>Description:</label>
+            <textarea name="description" required></textarea>
+
+            <label>Location:</label>
+            <input type="text" name="location" required>
+
+            <label>Your Name:</label>
+            <input type="text" name="username" required>
+
+            <label>Upload Image:</label>
+            <input type="file" name="image" required>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }}</title>
+    <style>
+        body {
+            background-color: #caaa4ace;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-family: 'Trebuchet MS', sans-serif;
+            color: #4169e1; /* Royal blue header */
+        }
+
+        form.search-form {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        form.search-form input[type="text"] {
+            padding: 10px;
+            width: 300px;
+            border-radius: 8px 0 0 8px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        form.search-form button {
+            padding: 10px 15px;
+            border: none;
+            background-color: #ffd700;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        form.search-form button:hover {
+            background-color: #ffc107;
+        }
+
+        .item-card {
+            background-color: rgba(65, 105, 225, 0.9); /* Royal blue card */
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .item-card img {
+            border-radius: 8px;
+            margin-top: 10px;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .item-card button {
+            background: green;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .item-card button:hover {
+            background-color: #006400;
+        }
+
+        .status-received {
+            color: #00ff00;
+            font-weight: bold;
+        }
+
+        .receiver-info p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h2>{{ title }}</h2>
+
+    <form class="search-form" method="get">
+        <input type="text" name="q" placeholder="Search..." value="{{ query }}">
+        <button type="submit">Search</button>
+    </form>
+
+    {% for item in items %}
+        <div class="item-card">
+            <h3>{{ item[2] }}</h3>
+            <p><b>Description:</b> {{ item[3] }}</p>
+            <p><b>Location:</b> {{ item[4] }}</p>
+            <p><b>Uploaded by:</b> {{ item[7] }}</p>
+
+            {% if item[5] %}
+                <img src="/static/uploads/{{ item[5] }}" alt="Item Image"><br><br>
+            {% endif %}
+
+            <p><b>Status:</b> {{ item[6] }}</p>
+
+            {% if item[6] == "received" %}
+                <p class="status-received">✔ Received</p>
+                <div class="receiver-info">
+                    <p><b>Receiver Name:</b> {{ item[8] or "-" }}</p>
+                    <p><b>Receiver Mobile:</b> {{ item[9] or "-" }}</p>
+                    <p><b>Receiver SRN:</b> {{ item[10] or "-" }}</p>
+                </div>
+            {% else %}
+                <form action="/received/{{ item[0] }}" method="post">
+                    <button>Mark as Received</button>
+                </form>
+            {% endif %}
+        </div>
+    {% endfor %}
+</body>
+</html>
